@@ -39,7 +39,7 @@ const SOURCES = [
 const SOURCE_STRINGS = [
   "buywithus", "buy with us", "ali-buy", "alibuy", "ineedit", "i need it",
   "reutbuyitforme", "reut buy it for me", "dlz.co.il", "dealstore",
-  "zeprakti", "זה פרקטי", "קניות ברשת", "מלך הקופונים", "ביג דיל",
+  "zeprakti", "זה פרקטי", "רעות תקני לי", "דילז", "קופונים שווים", "ערוץ הטלגרם", "מבית דילז", "קניות ברשת", "מלך הקופונים", "ביג דיל",
   "דילים לאליאקספרס", "פורסם בטלגרם", "פורסם בפייסבוק", "הועתק מ",
   "t.me/", "telegram.me/", "facebook.com/groups",
 ];
@@ -131,24 +131,34 @@ async function getUsdRate() {
 const toNumber = (s) => Number(String(s).replace(/,/g, ""));
 
 function extractPrices(text, rate) {
-  const ils = [];
-  const usd = [];
-  for (const m of text.matchAll(/(?:₪|ש["״']?ח|ILS)\s*([\d,]+(?:\.\d+)?)|([\d,]+(?:\.\d+)?)\s*(?:₪|ש["״']?ח|ILS)/gi)) {
-    const v = toNumber(m[1] || m[2]);
-    if (v >= 3 && v <= 20000) ils.push(v);
+  const candidates = [];
+  const patterns = [
+    { re: /(?:₪|ש["״']?ח|ILS)\s*([\d,]+(?:\.\d+)?)|([\d,]+(?:\.\d+)?)\s*(?:₪|ש["״']?ח|ILS)/gi, mult: 1 },
+    { re: /\$\s*([\d,]+(?:\.\d+)?)|([\d,]+(?:\.\d+)?)\s*(?:\$|USD|דולר)/gi, mult: rate },
+    { re: /€\s*([\d,]+(?:\.\d+)?)|([\d,]+(?:\.\d+)?)\s*(?:€|EUR|יורו)/gi, mult: rate * 1.16 },
+    { re: /£\s*([\d,]+(?:\.\d+)?)|([\d,]+(?:\.\d+)?)\s*(?:£|GBP|פאונד)/gi, mult: rate * 1.34 },
+  ];
+  for (const { re, mult } of patterns) {
+    for (const m of text.matchAll(re)) {
+      const v = toNumber(m[1] || m[2]) * mult;
+      if (v < 5 || v > 20000) continue;
+      const ctx = text.slice(Math.max(0, m.index - 45), m.index + m[0].length + 25);
+      let score = 0;
+      if (/מחיר\s*(מבצע|סופי|אחרי|עם)|במחיר|רק\s*$|עולה|לשלם|מחיר:/.test(ctx)) score += 6;
+      if (/במקום|מחיר\s*(רגיל|מקורי|קודם)|לפני\s*הנחה/.test(ctx)) score -= 8;
+      if (/מעל|מינימום|הנחה\s*של|חיסכון|חוסכים|משלוח|קופון|עד\s*$/.test(ctx)) score -= 6;
+      if (v < 20) score -= 3;
+      candidates.push({ v: Math.round(v), score, index: m.index, ctx });
+    }
   }
-  for (const m of text.matchAll(/\$\s*([\d,]+(?:\.\d+)?)|([\d,]+(?:\.\d+)?)\s*(?:\$|USD|דולר)/gi)) {
-    const v = toNumber(m[1] || m[2]);
-    if (v >= 1 && v <= 5000) usd.push(v);
-  }
-  const all = [...ils, ...usd.map((v) => Math.round(v * rate))];
-  if (!all.length) return { price: null, originalPrice: null };
-  const price = Math.min(...all);
-  const original = Math.max(...all);
-  return {
-    price: Math.round(price),
-    originalPrice: original > price * 1.05 ? Math.round(original) : null,
-  };
+  if (!candidates.length) return { price: null, originalPrice: null };
+  candidates.sort((a, b) => b.score - a.score || a.index - b.index);
+  const best = candidates[0];
+  if (best.score < -4) return { price: null, originalPrice: null };
+  const original = candidates
+    .filter((c) => c.v > best.v * 1.1 && /במקום|מחיר\s*(רגיל|מקורי|קודם)|לפני\s*הנחה/.test(c.ctx))
+    .sort((a, b) => b.v - a.v)[0];
+  return { price: best.v, originalPrice: original ? original.v : null };
 }
 
 function extractCoupon(text) {
