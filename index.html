@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deal-IL — דילים, מבצעים וקופונים</title>
+  <meta name="description" content="Deal-IL — מרכז דילים, מבצעים וקופונים בעברית: מחירים בשקלים, קופונים להעתקה בלחיצה וקישור ישיר למבצע.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e11d48'/%3E%3Ctext x='32' y='42' font-size='30' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" id="brandHome" aria-label="Deal-IL — דף הבית">
+        <span class="brand-mark">D</span>
+        <span class="brand-name">Deal-<span>IL</span></span>
+      </a>
+
+      <label class="search-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput" type="search" placeholder="חיפוש מוצר, מותג, קטגוריה או חנות…" autocomplete="off">
+      </label>
+
+      <div class="header-actions">
+        <button id="refreshBtn" class="refresh-btn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          <span>רענן דילים</span>
+        </button>
+        <button id="themeBtn" class="icon-btn" type="button" aria-label="מעבר בין מצב בהיר לכהה" title="מצב בהיר / כהה">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="status-line">
+      <span id="syncStatus" class="sync-dot" aria-hidden="true"></span>
+      <span id="lastUpdated">טוען דילים…</span>
+      <span id="newCount" class="new-count" hidden></span>
+    </div>
+
+    <nav class="tabs" aria-label="ניווט ראשי">
+      <button class="tab active" type="button" data-tab="deals">כל הדילים</button>
+      <button class="tab" type="button" data-tab="coupons">מרכז הקופונים — AliExpress</button>
+      <button class="tab" type="button" data-tab="favorites">המועדפים שלי <span id="favBadge" class="tab-badge" hidden></span></button>
+    </nav>
+  </header>
+
+  <main class="page">
+    <!-- Deals -->
+    <section id="view-deals" class="view active">
+      <div class="hero">
+        <h1>הדילים הכי שווים, במקום אחד</h1>
+        <p>מחירים בשקלים, קופונים להעתקה בלחיצה וקישור ישיר למבצע. מתעדכן אוטומטית כל כמה שעות.</p>
+      </div>
+
+      <div id="categoryChips" class="chips" role="group" aria-label="סינון לפי קטגוריה"></div>
+
+      <div class="filters">
+        <label>חנות
+          <select id="storeFilter">
+            <option value="all">כל החנויות</option>
+            <option value="AliExpress">AliExpress</option>
+            <option value="Amazon">Amazon</option>
+            <option value="eBay">eBay</option>
+            <option value="israeli">אתרים ישראליים</option>
+          </select>
+        </label>
+        <label>מחיר
+          <select id="priceFilter">
+            <option value="all">כל המחירים</option>
+            <option value="0-50">עד ₪50</option>
+            <option value="50-150">₪50–₪150</option>
+            <option value="150-300">₪150–₪300</option>
+            <option value="300-">מעל ₪300</option>
+          </select>
+        </label>
+        <label>מיון
+          <select id="sortSelect">
+            <option value="newest">הכי חדשים</option>
+            <option value="discount">הכי שווים (הנחה)</option>
+            <option value="price-asc">מחיר: מהנמוך לגבוה</option>
+            <option value="price-desc">מחיר: מהגבוה לנמוך</option>
+            <option value="coupon">עם קופון קודם</option>
+          </select>
+        </label>
+        <button id="couponChip" class="coupon-chip" type="button" aria-pressed="false">
+          עם קופון להעתקה <span id="couponCount"></span>
+        </button>
+      </div>
+      <p class="vat-note">תזכורת: הזמנות מחו״ל עד 75$ פטורות בדרך כלל ממע״מ. מחיר וקופון כדאי לוודא בעמוד המבצע לפני קנייה.</p>
+
+      <div id="dealsGrid" class="grid" aria-live="polite"></div>
+      <div id="dealsEmpty" class="empty" hidden>
+        <h2>לא נמצאו דילים</h2>
+        <p>נסו חיפוש אחר, או לחצו על ״רענן דילים״ כדי לטעון את העדכונים האחרונים.</p>
+      </div>
+      <button id="loadMoreBtn" class="load-more" type="button" hidden>טען עוד דילים</button>
+    </section>
+
+    <!-- Coupons -->
+    <section id="view-coupons" class="view">
+      <div class="hero">
+        <h1>מרכז הקופונים — AliExpress</h1>
+        <p>קופונים לישראל להעתקה בלחיצה אחת. הדביקו את הקוד בקופה ובדקו שהוא מתקבל לפני התשלום.</p>
+      </div>
+      <div id="couponsGrid" class="grid coupons-grid"></div>
+      <p class="vat-note">הקופונים אינם נבדקים בקופה באופן אוטומטי — ודאו את הקוד ואת תנאיו בעת התשלום. תוקף מוצג: עד 31.12.</p>
+    </section>
+
+    <!-- Favorites -->
+    <section id="view-favorites" class="view">
+      <div class="hero">
+        <h1>המועדפים שלי</h1>
+        <p>הדילים ששמרתם בלב, נשמרים במכשיר הזה.</p>
+      </div>
+      <div id="favoritesGrid" class="grid"></div>
+      <div id="favoritesEmpty" class="empty" hidden>
+        <h2>עדיין אין מועדפים</h2>
+        <p>לחצו על הלב בכל כרטיסיית דיל כדי לשמור אותה כאן.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span class="brand-name">Deal-<span>IL</span></span>
+    <p>כל המבצעים נאספים ונערכים עבורכם במקום אחד. מחירים וקופונים עשויים להשתנות בחנות — ודאו לפני קנייה.</p>
+  </footer>
+
+  <!-- Deal modal -->
+  <div id="modalBackdrop" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="modalClose" class="modal-close" type="button" aria-label="סגירה">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
