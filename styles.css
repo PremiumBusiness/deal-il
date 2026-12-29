@@ -273,3 +273,5 @@ html[data-theme="dark"] .icon-moon { display: none; }
   .coupon-box { flex-wrap: wrap; }
   .copy-btn { margin-inline-start: 0; width: 100%; }
 }
+
+[hidden] { display: none !important; }
