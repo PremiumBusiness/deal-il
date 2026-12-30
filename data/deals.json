@@ -1,6 +1,22 @@
 {
-  "updatedAt": "2026-12-30T13:39:07.080Z",
+  "updatedAt": "2026-12-30T17:05:27.178Z",
   "deals": [
+    {
+      "id": "d01ee4e108ce9f5d",
+      "title": "קופון בלעדי לאתר Nautica",
+      "description": "תיאור אחד המותגים היותר אהובים עלינו – נאוטיקה 15% אקסטרה הנחה בקניית 2 מוצרים או יותר כולל כפל מבצעים, כולל מוצרי אאוטלט, כולל קולקציה חדשה שימו לב, לחברי מועדון יש 40% הנחה על הקולקציה החדשה ו…",
+      "image": "https://ali-buy.com/wp-content/uploads/112-7.jpg",
+      "price": 80,
+      "originalPrice": null,
+      "discount": 0,
+      "coupon": "AliBuy",
+      "url": "https://www.nautica.co.il/sale/weekly-promotions-2/sql2651clssbnfa25-bnw",
+      "store": "חנות ישראלית",
+      "category": "צרכנות וכללי",
+      "shipping": "משלוח חינם",
+      "hot": false,
+      "publishedAt": "2026-12-30T16:40:36.000Z"
+    },
     {
       "id": "260371e310af7428",
       "title": "עמדת טעינה אלחוטית 3 ב 1 Acer 25W Qi2.2",
@@ -166,9 +182,9 @@
       "title": "ברז מטבח נשלף GROHE Quickfix Start 303072431 צבע שחור",
       "description": "ברז מטבח נשלף GROHE Quickfix Start 303072431 תיאור ברז מטבח נשלף דגם 303072431 התקנה קלה ופשוטה ללא איש מקצוע טכנולוגיית חסכון במים צבע שחור מט יוקרתי הברז נשלף לעבודה נוחה בסביבת הכיור אמזון בריטניה מחיר מבצע: £107.5 כ…",
       "image": "https://ali-buy.com/wp-content/uploads/44-18.jpg",
-      "price": 107,
+      "price": 140,
       "originalPrice": 476,
-      "discount": 78,
+      "discount": 71,
       "coupon": null,
       "url": "https://www.cal-online.co.il/cards/alibuy/",
       "store": "חנות ישראלית",
@@ -198,7 +214,7 @@
       "title": "10 ראשי Oral-B iO Gentle Care",
       "description": "תיאור: כ 4000 סיבים לניקוי מיטבי של השן להסרת עד 100% פלאק טכנולוגיית iO משלבת מבנה עגול העוטף כל שן יחד עם מיקרו וברציות לניקוי אופטימלי של כל שן ושן מתאים למברשות Oral B מסידרת iO מארז 10…",
       "image": "https://ali-buy.com/wp-content/uploads/445-3.jpg",
-      "price": 129,
+      "price": 130,
       "originalPrice": null,
       "discount": 0,
       "coupon": null,
@@ -354,7 +370,7 @@
       "publishedAt": "2026-12-10T11:40:19.000Z"
     },
     {
-      "id": "f16afaf879e8ea7f",
+      "id": "c45acbd6800be4a8",
       "title": "שיפטנבול – שופינג ללא גבולות!",
       "description": "ברוכים הבאים שיפטנבול – שופינג ללא גבולות עם שילוח מארה\"ב, יוון ואנגליה! הכירו את שיפטנבול – חברת שילוח ישראלית שמאפשרת לבצע קניות באתרים בינלאומיים ולקבל את ההזמנות עד הבית בישראל, גם כאשר החנויות עצמן לא מציעות משלוח…",
       "image": "https://reutbuyitforme.com/wp-content/uploads/2026/11/הדר-3.jpg",
@@ -362,7 +378,7 @@
       "originalPrice": null,
       "discount": 0,
       "coupon": "REUT",
-      "url": "https://www.primark.com/en-gb?clickref=1110l4Sb5tx9",
+      "url": "https://on.ltk.com/+AOouOpzIWqaAsqpSksHYhQ",
       "store": "חנות אונליין",
       "category": "צרכנות וכללי",
       "shipping": "",
