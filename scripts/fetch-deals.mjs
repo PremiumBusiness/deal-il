@@ -340,6 +340,10 @@ async function fetchTelegramPreview(url) {
 
 /* ---------------- normalization ---------------- */
 const EXPIRED_RE = /פג\s*תוקף|הסתיים|המבצע\s*נגמר|אזל\s*מהמלאי|expired|sold\s*out/i;
+/* Content/announcement posts are not deals: weekly channel updates,
+   coupon guides and "coupons page" posts carry a stray price and slip
+   in as fake product cards (and can leak source/channel wording). */
+const NON_DEAL_TITLE_RE = /טלגרם|telegram|עדכון\s*שבועי|מדריך\s*(ה)?קופונים|קופונים\s*לאתר|רשימת\s*קופונים|איך\s*להשתמש\s*בקופון/i;
 
 async function normalizePost(post, rate) {
   const rawText = stripHtml(`${post.title}\n${post.content || ""}\n${post.excerpt || ""}`);
@@ -353,6 +357,7 @@ async function normalizePost(post, rate) {
 
   const title = cleanText(post.title, 110);
   if (title.length < 6) return null;
+  if (NON_DEAL_TITLE_RE.test(title)) return null;
 
   let image = post.image || null;
   if (!image) {
