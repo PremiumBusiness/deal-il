@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T13:21:20.127Z",
+  "updatedAt": "2026-12-30T13:39:07.080Z",
   "deals": [
     {
       "id": "260371e310af7428",
@@ -96,22 +96,6 @@
       "shipping": "כולל משלוח",
       "hot": false,
       "publishedAt": "2026-12-30T07:16:16.000Z"
-    },
-    {
-      "id": "26b54184958a8f32",
-      "title": "איך משתמשים בקופונים באליאקספרס? מדריך כולל כפל קופונים",
-      "description": "את קוד הקופון מזינים בקופה, בשורה Promo code, ולוחצים Apply. אם יש לכם גם קוד של החנות וגם קוד של אליאקספרס, אפשר להזין אותם בזה אחר זה ולקבל כפל קופונים. לפני התשלום בודקים שהסכום לתשלום (Total) באמת ירד. איפה מוצאים ק…",
-      "image": "https://dlz.co.il/wp-content/uploads/2026/12/aliexpress-coupon-guide-cover.jpg",
-      "price": 457,
-      "originalPrice": null,
-      "discount": 0,
-      "coupon": null,
-      "url": "https://www.ynetnews.com/business/article/bkkoyemnml",
-      "store": "חנות אונליין",
-      "category": "צרכנות וכללי",
-      "shipping": "",
-      "hot": false,
-      "publishedAt": "2026-12-29T12:29:24.000Z"
     },
     {
       "id": "26430d82a41dfb7b",
@@ -378,7 +362,7 @@
       "originalPrice": null,
       "discount": 0,
       "coupon": "REUT",
-      "url": "https://www.primark.com/en-gb?clickref=1100lDUiCD3z",
+      "url": "https://www.primark.com/en-gb?clickref=1110l4Sb5tx9",
       "store": "חנות אונליין",
       "category": "צרכנות וכללי",
       "shipping": "",
