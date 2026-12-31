@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T17:17:10.201Z",
+  "updatedAt": "2026-12-31T23:40:58.937Z",
   "deals": [
     {
       "id": "1526af379d1bf490",
@@ -66,22 +66,6 @@
       "publishedAt": "2026-12-31T07:00:54.000Z"
     },
     {
-      "id": "158bb086ab117be3",
-      "title": "תחתוני בוקסר Quiksilver לגברים: פוליאסטר מוברש או כותנה",
-      "description": "תחתוני הבוקסר לגברים של Quiksilver מוצעים בשני מארזים של 4 זוגות: פוליאסטר מוברש שמתאים במיוחד לאימונים ולימים חמים, וכותנה נמתחת למי שמעדיף מגע טבעי ביום-יום. שימו לב רק חלק מהצבעים והמידות משתתפים במשלוח חינם. חפשו את…",
-      "image": "https://www.buywithus.org/wp-content/uploads/thumbs_dir/quiksilver-mens-boxer-briefs-four-pack-25o4bajw1wa964d3w29848ur5sbwmwlx6s7gqttslpc4.jpg",
-      "price": 84,
-      "originalPrice": null,
-      "discount": 0,
-      "coupon": null,
-      "url": "https://www.amazon.com/dp/B0FX3G1LZK",
-      "store": "Amazon",
-      "category": "צרכנות וכללי",
-      "shipping": "משלוח חינם",
-      "hot": false,
-      "publishedAt": "2026-12-31T06:24:04.000Z"
-    },
-    {
       "id": "d01ee4e108ce9f5d",
       "title": "קופון בלעדי לאתר Nautica",
       "description": "תיאור אחד המותגים היותר אהובים עלינו – נאוטיקה 15% אקסטרה הנחה בקניית 2 מוצרים או יותר כולל כפל מבצעים, כולל מוצרי אאוטלט, כולל קולקציה חדשה שימו לב, לחברי מועדון יש 40% הנחה על הקולקציה החדשה ו…",
@@ -96,22 +80,6 @@
       "shipping": "משלוח חינם",
       "hot": false,
       "publishedAt": "2026-12-30T16:40:36.000Z"
-    },
-    {
-      "id": "5555ec0f32f0621e",
-      "title": "כפפות מבודדות 3M לחורף: יום-יום וסקי",
-      "description": "כפפות מבודדות 3M Thinsulate. כפפות AOPREL קלות ומתאימות ליום-יום, לריצה ולרכיבה על אופניים, ואילו כפפות ATERCEL מיועדות לסקי, לסנובורד ולשהייה בשלג. מה ההבדל בין כפפות AOPREL לכפפות ATERCEL? מאפיין AOPREL – ליום-יום ולס…",
-      "image": "https://www.buywithus.org/wp-content/uploads/thumbs_dir/aoprel-stcr-01-black-winter-gloves-25o5dzdlq9m9e8fq95v98yho1g12ii2gbbdwitx2z738.jpg",
-      "price": 30,
-      "originalPrice": null,
-      "discount": 0,
-      "coupon": null,
-      "url": "https://www.amazon.com/dp/B0FLXX4JL7",
-      "store": "Amazon",
-      "category": "רכב ותחבורה",
-      "shipping": "",
-      "hot": false,
-      "publishedAt": "2026-12-30T13:40:21.000Z"
     },
     {
       "id": "260371e310af7428",
@@ -410,7 +378,7 @@
       "originalPrice": null,
       "discount": 0,
       "coupon": "REUT",
-      "url": "https://www.primark.com/en-gb?clickref=1011lE2UExf5",
+      "url": "https://www.primark.com/en-gb?clickref=1110l4SxUS7t",
       "store": "חנות אונליין",
       "category": "צרכנות וכללי",
       "shipping": "",
